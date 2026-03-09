@@ -1,5 +1,5 @@
 import React from 'react';
-import { Scale, Phone, Mail, MapPin, Facebook, Twitter, Linkedin, Instagram } from 'lucide-react';
+import { Scale, Phone, Mail, MapPin, Linkedin, Instagram } from 'lucide-react';
 
 const Footer = () => {
   return (
@@ -9,9 +9,11 @@ const Footer = () => {
           {/* Company Info */}
           <div>
             <div className="flex items-center space-x-3 mb-6">
-              <div className="bg-midnight_blue p-2 rounded-lg">
-                <Scale className="w-6 h-6 text-white" />
-              </div>
+              <img
+                src="/sera-marka-logo.png"
+                alt="Sera Marka Logo"
+                className="h-10 w-auto"
+              />
               <div>
                 <h3 className="text-xl font-bold">SERA MARKA</h3>
                 <p className="text-sm text-periwinkle-700">Marka Vekil Ofisi</p>
@@ -22,16 +24,20 @@ const Footer = () => {
               güvenilir çözümler sunuyoruz.
             </p>
             <div className="flex space-x-4">
-              <a href="#" className="bg-space_cadet p-2 rounded-lg hover:bg-midnight_blue transition-colors">
-                <Facebook className="w-5 h-5" />
-              </a>
-              <a href="#" className="bg-space_cadet p-2 rounded-lg hover:bg-midnight_blue transition-colors">
-                <Twitter className="w-5 h-5" />
-              </a>
-              <a href="#" className="bg-space_cadet p-2 rounded-lg hover:bg-midnight_blue transition-colors">
+              <a
+                href="https://www.linkedin.com/company/seramarka/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-space_cadet p-2 rounded-lg hover:bg-midnight_blue transition-colors"
+              >
                 <Linkedin className="w-5 h-5" />
               </a>
-              <a href="#" className="bg-space_cadet p-2 rounded-lg hover:bg-midnight_blue transition-colors">
+              <a
+                href="https://www.instagram.com/seramarka/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-space_cadet p-2 rounded-lg hover:bg-midnight_blue transition-colors"
+              >
                 <Instagram className="w-5 h-5" />
               </a>
             </div>
@@ -118,14 +124,14 @@ const Footer = () => {
               <div className="flex items-start space-x-3">
                 <MapPin className="w-5 h-5 text-periwinkle mt-1 flex-shrink-0" />
                 <div className="text-periwinkle-700 text-sm">
-                  Maslak Mahallesi, Büyükdere Caddesi<br />
-                  No: 123, Kat: 5, Sarıyer/İstanbul
+                  Allure Tower, Civan Sokak<br />
+                  34437 İstanbul
                 </div>
               </div>
               <div className="flex items-center space-x-3">
                 <Phone className="w-5 h-5 text-periwinkle flex-shrink-0" />
                 <div className="text-periwinkle-700 text-sm">
-                  +90 212 XXX XX XX
+                  0212 809 92 00
                 </div>
               </div>
               <div className="flex items-center space-x-3">

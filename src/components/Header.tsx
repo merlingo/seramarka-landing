@@ -12,7 +12,7 @@ const Header = () => {
           <div className="flex items-center space-x-4">
             <div className="flex items-center space-x-2">
               <Phone className="w-4 h-4" />
-              <span>+90 212 XXX XX XX</span>
+              <span>0212 809 92 00</span>
             </div>
             <div className="flex items-center space-x-2">
               <Mail className="w-4 h-4" />
@@ -20,7 +20,7 @@ const Header = () => {
             </div>
           </div>
           <div className="hidden md:block">
-            <span>7/24 Danışmanlık Hizmeti</span>
+            <span>Profesyonel Marka Danışmanlığı</span>
           </div>
         </div>
       </div>
@@ -30,12 +30,16 @@ const Header = () => {
         <div className="flex justify-between items-center">
           {/* Logo */}
           <div className="flex items-center space-x-3">
-            <div className="bg-midnight_blue p-2 rounded-lg">
-              <Scale className="w-8 h-8 text-white" />
-            </div>
-            <div>
-              <h1 className="text-2xl font-bold text-midnight_blue">SERA MARKA</h1>
-              <p className="text-sm text-space_cadet-600">Marka Vekil Ofisi</p>
+            <div className="flex items-center space-x-3">
+              <img
+                src="/sera-marka-logo.png"
+                alt="Sera Marka Logo"
+                className="h-10 w-auto"
+              />
+              <div>
+                <h1 className="text-2xl font-bold text-midnight_blue">SERA MARKA</h1>
+                <p className="text-sm text-space_cadet-600">Marka Vekil Ofisi</p>
+              </div>
             </div>
           </div>
 
