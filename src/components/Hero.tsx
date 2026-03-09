@@ -1,7 +1,33 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Shield, Award, Users, Clock } from 'lucide-react';
 
 const Hero = () => {
+  const [brandName, setBrandName] = useState('');
+  const [brandClass, setBrandClass] = useState('');
+
+  const handleQuickSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    const phoneNumber = '905333933828'; // 0533 393 38 28
+
+    const parts = [
+      brandName ? `Marka adı: ${brandName}` : '',
+      brandClass ? `Sınıf: ${brandClass}` : '',
+    ].filter(Boolean);
+
+    const message =
+      parts.length > 0
+        ? `Merhaba, web sitenizden hızlı marka sorgulama talebi gönderiyorum.\n\n${parts.join(
+            '\n'
+          )}`
+        : 'Merhaba, web sitenizden hızlı marka sorgulama talebi gönderiyorum.';
+
+    const url =
+      'https://wa.me/' + phoneNumber + '?text=' + encodeURIComponent(message);
+
+    window.open(url, '_blank');
+  };
+
   return (
     <section id="anasayfa" className="bg-gradient-to-br from-midnight_blue via-midnight_blue-600 to-midnight_blue-700 text-white py-20">
       <div className="container mx-auto px-4">
@@ -53,7 +79,7 @@ const Hero = () => {
                 <div className="bg-midnight_blue-800 p-3 rounded-lg inline-block mb-2">
                   <Clock className="w-6 h-6" />
                 </div>
-                <div className="text-2xl font-bold">7/24</div>
+                <div className="text-2xl font-bold">Hafta içi</div>
                 <div className="text-sm text-periwinkle-700">Destek</div>
               </div>
             </div>
@@ -62,20 +88,26 @@ const Hero = () => {
           {/* Right Content - Image */}
           <div className="relative">
             <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
-              <div className="bg-white rounded-xl p-6 shadow-2xl">
+              <div className="bg-white rounded-xl p-6 shadow-2xl text-midnight_blue">
                 <h3 className="text-midnight_blue text-xl font-bold mb-4">Hızlı Marka Sorgulama</h3>
-                <form className="space-y-4">
+                <form className="space-y-4" onSubmit={handleQuickSearchSubmit}>
                   <input
                     type="text"
                     placeholder="Marka adınızı girin"
                     className="w-full px-4 py-3 border border-periwinkle-400 rounded-lg focus:ring-2 focus:ring-midnight_blue focus:border-transparent"
+                    value={brandName}
+                    onChange={(e) => setBrandName(e.target.value)}
                   />
-                  <select className="w-full px-4 py-3 border border-periwinkle-400 rounded-lg focus:ring-2 focus:ring-midnight_blue focus:border-transparent">
-                    <option>Sınıf Seçiniz</option>
-                    <option>Sınıf 1-10</option>
-                    <option>Sınıf 11-20</option>
-                    <option>Sınıf 21-30</option>
-                    <option>Sınıf 31-45</option>
+                  <select
+                    className="w-full px-4 py-3 border border-periwinkle-400 rounded-lg focus:ring-2 focus:ring-midnight_blue focus:border-transparent"
+                    value={brandClass}
+                    onChange={(e) => setBrandClass(e.target.value)}
+                  >
+                    <option value="">Sınıf Seçiniz</option>
+                    <option value="Sınıf 1-10">Sınıf 1-10</option>
+                    <option value="Sınıf 11-20">Sınıf 11-20</option>
+                    <option value="Sınıf 21-30">Sınıf 21-30</option>
+                    <option value="Sınıf 31-45">Sınıf 31-45</option>
                   </select>
                   <button
                     type="submit"
@@ -84,7 +116,7 @@ const Hero = () => {
                     Ücretsiz Sorgula
                   </button>
                 </form>
-                <p className="text-sm text-space_cadet-600 mt-4 text-center">
+                <p className="text-sm text-midnight_blue mt-4 text-center">
                   * Sorgulamalar tamamen ücretsizdir
                 </p>
               </div>

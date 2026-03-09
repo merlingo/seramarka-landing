@@ -19,8 +19,24 @@ const Contact = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Form submission logic here
-    console.log('Form submitted:', formData);
+
+    const subject = encodeURIComponent(
+      `Ücretsiz Danışmanlık Talebi - ${formData.subject || 'Genel'}`
+    );
+
+    const bodyLines = [
+      `Ad Soyad: ${formData.name}`,
+      `Telefon: ${formData.phone}`,
+      `E-posta: ${formData.email}`,
+      `Konu: ${formData.subject || 'Belirtilmedi'}`,
+      '',
+      'Mesaj:',
+      formData.message || '',
+    ];
+
+    const body = encodeURIComponent(bodyLines.join('\n'));
+
+    window.location.href = `mailto:info@seramarka.com?subject=${subject}&body=${body}`;
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -58,8 +74,8 @@ const Contact = () => {
                 <div>
                   <h4 className="font-semibold text-space_cadet mb-1">Adres</h4>
                   <p className="text-space_cadet-700">
-                    Maslak Mahallesi, Büyükdere Caddesi<br />
-                    No: 123, Kat: 5, Sarıyer/İstanbul
+                    Allure Tower, Civan Sokak<br />
+                    34437 İstanbul
                   </p>
                 </div>
               </div>
@@ -71,8 +87,8 @@ const Contact = () => {
                 <div>
                   <h4 className="font-semibold text-space_cadet mb-1">Telefon</h4>
                   <p className="text-space_cadet-700">
-                    +90 212 XXX XX XX<br />
-                    +90 532 XXX XX XX
+                    0212 809 92 00<br />
+                    0533 393 38 28
                   </p>
                 </div>
               </div>
@@ -84,8 +100,7 @@ const Contact = () => {
                 <div>
                   <h4 className="font-semibold text-space_cadet mb-1">E-posta</h4>
                   <p className="text-space_cadet-700">
-                    info@seramarka.com<br />
-                    destek@seramarka.com
+                    info@seramarka.com
                   </p>
                 </div>
               </div>
@@ -97,9 +112,8 @@ const Contact = () => {
                 <div>
                   <h4 className="font-semibold text-space_cadet mb-1">Çalışma Saatleri</h4>
                   <p className="text-space_cadet-700">
-                    Pazartesi - Cuma: 09:00 - 18:00<br />
-                    Cumartesi: 09:00 - 14:00<br />
-                    <span className="text-midnight_blue font-medium">7/24 Acil Destek</span>
+                    Pazartesi - Cuma: 09:30 - 17:30<br />
+                    Cumartesi - Pazar: Kapalı
                   </p>
                 </div>
               </div>
